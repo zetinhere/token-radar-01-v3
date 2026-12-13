@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm Portfolio Radar — what to farm this week, sized to your budget</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">◉</span><div>
+    <h1>Farm Portfolio Radar</h1>
+    <p>Pre-token protocols ranked by implied value — then sized into a portfolio you can actually run.</p>
+  </div></div>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <section class="panel" id="simulator">
+    <div class="panel-head"><h2>1 · Build this week's farm portfolio</h2><span class="hint">Diversified across categories &amp; risk tiers, capped by your time</span></div>
+    <div class="sim-grid">
+      <div class="controls">
+        <label>Capital to deploy <output id="capOut"></output></label>
+        <div class="presets" id="capPresets"></div>
+        <input type="range" id="capRange" min="2" max="4.7" step="0.01" value="3" aria-label="Capital (log scale)">
+        <label>Time you can give it <output id="hrsOut"></output></label>
+        <input type="range" id="hrsRange" min="0.5" max="10" step="0.5" value="2" aria-label="Hours per week">
+        <label>Risk appetite</label>
+        <div class="presets" id="riskPresets"></div>
+        <p class="fine">Scenario math, stated plainly: implied value = TVL × category multiple calibrated from live-token protocols in this snapshot; EV assumes a 15% community allocation, an active points farmer capturing ~3× a passive pro-rata share, weighted by a launch-probability proxy. Not a promise — a sizing tool.</p>
+      </div>
+      <div id="portfolio"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="frontierPanel">
+    <div class="panel-head"><h2>2 · Efficiency frontier — where an hour and a dollar work hardest</h2><span class="hint">Bubble = TVL · colour = risk tier · click a bubble</span></div>
+    <div class="frontier-grid">
+      <div id="frontier"></div>
+      <div id="tiers"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="boardPanel">
+    <div class="panel-head"><h2>3 · The full board — every eligible pre-token protocol</h2><span class="hint" id="boardCount"></span></div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search name, category, chain…" aria-label="Search">
+      <select id="fTier" aria-label="Risk tier"><option value="">All tiers</option></select>
+      <select id="fCat" aria-label="Category"><option value="">All categories</option></select>
+      <label class="check"><input type="checkbox" id="fWatch"> Watchlist only (≥$50M floor)</label>
+      <select id="fSort" aria-label="Sort by">
+        <option value="rank">Sort: implied value</option><option value="evd">Sort: EV per $</option>
+        <option value="evh">Sort: EV per hour</option><option value="prob">Sort: launch probability</option>
+        <option value="tvl">Sort: TVL</option><option value="chg">Sort: 7d change</option>
+      </select>
+    </div>
+    <div class="table-wrap"><table id="board">
+      <thead><tr><th>#</th><th>Protocol</th><th>Tier</th><th class="num">Implied value</th><th class="num">TVL</th><th class="num">7d</th><th class="num">Launch prob.</th><th class="num">EV / $</th><th class="num">EV / hr*</th><th>Compare</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="fine">* EV/hr for a $1,000 position held 26 weeks including setup + weekly upkeep. Implied value is this entry's claim, never make.fun's. “Records no token” is DefiLlama's record, not proof none exists.</p>
+  </section>
+  <section class="panel" id="method"></section>
+</main>
+<aside id="detail" hidden></aside>
+<div id="compare" hidden></div>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
